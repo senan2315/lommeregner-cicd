@@ -33,7 +33,7 @@ if (args.Length != 3)
 
     Console.WriteLine("Brug: Lommeregner <tal1> <+|-> <tal2>");
 
-    Console.WriteLine("Eksempel: Lommeregner 5 + 3");
+    Console.WriteLine("Eksempler: Lommeregner 5 + 3 eller: Lommeregner 10 - 4");
 
     return 1;
 
