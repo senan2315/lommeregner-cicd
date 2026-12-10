@@ -1,0 +1,68 @@
+﻿<!--
+
+Projektfil for testprojektet (xUnit).
+
+Oprettet med: dotnet new xunit -n Lommeregner.Tests
+
+Pakkeversionerne kan variere afhængigt af din SDK-version - det er helt i orden.
+
+-->
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+
+	<PropertyGroup>
+
+		<TargetFramework>net10.0</TargetFramework>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<Nullable>enable</Nullable>
+
+		<!-- Testprojekter skal ikke pakkes som NuGet-pakker -->
+
+		<IsPackable>false</IsPackable>
+
+	</PropertyGroup>
+
+
+	<ItemGroup>
+
+		<!-- Indsamler kodedækning (code coverage) - valgfri -->
+
+		<PackageReference Include="coverlet.collector" Version="6.0.4" />
+
+		<!-- Testplatformen som "dotnet test" bruger -->
+
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+
+		<!-- Selve testframeworket: [Fact], [Theory], Assert ... -->
+
+		<PackageReference Include="xunit" Version="2.9.3" />
+
+		<!-- Gør det muligt for dotnet test / Visual Studio at finde og køre testene -->
+
+		<PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+
+	</ItemGroup>
+
+
+	<ItemGroup>
+
+		<!-- Gør "using Xunit;" global, så den ikke skal skrives i hver fil -->
+
+		<Using Include="Xunit" />
+
+	</ItemGroup>
+
+
+	<ItemGroup>
+
+		<!-- Testprojektet skal kende koden det tester -->
+
+		<ProjectReference Include="..\..\src\Lommeregner\Lommeregner.csproj" />
+
+	</ItemGroup>
+
+
+</Project>
